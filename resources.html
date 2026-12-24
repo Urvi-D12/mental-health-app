@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f8f4" />
+    <title>Resources — Mindful</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="proposal.css" />
+  </head>
+  <body data-page="resources">
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="index.html"
+          ><span class="brand-mark"
+            ><svg viewBox="0 0 40 40" aria-hidden="true">
+              <path
+                d="M20 34C9 27 7 18 12 13c3-3 7-2 8 2 2-5 8-6 11-2 5 6-1 15-11 21Z"
+              />
+              <path d="M20 16v14" /></svg></span
+          ><span
+            >mindful<span class="brand-dot">.</span
+            ><small>YOUR WELLBEING SPACE</small></span
+          ></a
+        >
+        <div class="nav-label">YOUR SPACE</div>
+        <nav class="side-nav" aria-label="Main navigation">
+          <a class="nav-link" href="index.html"
+            ><span class="nav-icon">⌂</span>Home</a
+          ><a class="nav-link" href="activity.html"
+            ><span class="nav-icon">✳</span>Activities</a
+          ><a class="nav-link" href="check-in.html"
+            ><span class="nav-icon">☼</span>Daily check-in</a
+          ><a class="nav-link active" href="resources.html"
+            ><span class="nav-icon">▤</span>Resources</a
+          >
+        </nav>
+        <div class="nav-label nav-label-lower">ACCOUNT</div>
+        <nav class="side-nav">
+          <a class="nav-link" href="profile.html"
+            ><span class="nav-icon">◉</span>My profile</a
+          >
+        </nav>
+        <div class="sidebar-note">
+          <span class="note-spark">✳</span>
+          <p>Small steps count.<br /><strong>You’re doing enough.</strong></p>
+          <div class="note-line"></div>
+          <span class="note-caption">A gentle reminder for today</span>
+        </div>
+        <div class="sidebar-bottom">
+          <span class="online-dot"></span> A private space, just for you
+        </div>
+      </aside>
+      <main class="main-content">
+        <header class="topbar">
+          <div class="breadcrumb">
+            YOUR SPACE <span>/</span> <strong>RESOURCES</strong>
+          </div>
+          <a class="top-profile" href="profile.html"
+            ><span class="avatar avatar-small">J</span><span>Jordan</span
+            ><span class="chevron">⌄</span></a
+          >
+        </header>
+        <section class="page-wrap inner-page">
+          <div class="eyebrow">
+            <span class="sun-small">▤</span> SUPPORT, WHEN YOU NEED IT
+          </div>
+          <h1 class="inner-title">
+            Helpful things to<br /><em>come back to.</em>
+          </h1>
+          <p class="inner-lede">
+            A small library of trusted guidance and ways to reach out.
+          </p>
+          <div class="resource-banner">
+            <div class="banner-flower">✳</div>
+            <div>
+              <span class="section-kicker">YOU DESERVE SUPPORT</span>
+              <h2>You don’t have to figure it out alone.</h2>
+              <p>
+                Reaching out can be a small first step. Find someone you trust,
+                or explore the support options below.
+              </p>
+            </div>
+            <a href="#urgent-help" class="button button-light"
+              >Find immediate help <span>↓</span></a
+            >
+          </div>
+          <div class="resource-toolbar">
+            <div>
+              <span class="section-kicker">A GOOD PLACE TO START</span>
+              <h2>Explore the library</h2>
+            </div>
+            <label class="search-box"
+              ><span>⌕</span
+              ><input
+                id="resource-search"
+                placeholder="Search topics…"
+                aria-label="Search resources"
+            /></label>
+          </div>
+          <div
+            class="resource-filters"
+            role="group"
+            aria-label="Filter resources"
+          >
+            <button class="filter-chip active" data-resource-filter="all">
+              All <span>6</span></button
+            ><button class="filter-chip" data-resource-filter="stress">
+              Stress & anxiety</button
+            ><button class="filter-chip" data-resource-filter="care">
+              Everyday care</button
+            ><button class="filter-chip" data-resource-filter="support">
+              Getting support
+            </button>
+          </div>
+          <div class="resource-list">
+            <article
+              class="resource-item"
+              data-category="stress"
+              data-search="grounding anxiety present moment coping"
+            >
+              <div class="resource-type type-lilac">
+                PRACTICE <span>4 MIN READ</span>
+              </div>
+              <div class="resource-main">
+                <h3>When everything feels like too much</h3>
+                <p>
+                  A simple grounding guide for moments when stress starts to
+                  take over.
+                </p>
+                <span class="resource-source">HAVEN GUIDE · GROUNDING</span>
+              </div>
+              <button
+                class="save-resource"
+                data-id="grounding-guide"
+                data-title="When everything feels like too much"
+                aria-label="Save resource"
+              >
+                ♡
+              </button>
+            </article>
+            <article
+              class="resource-item"
+              data-category="care"
+              data-search="routine sleep self care small habits"
+            >
+              <div class="resource-type type-green">
+                EVERYDAY CARE <span>6 MIN READ</span>
+              </div>
+              <div class="resource-main">
+                <h3>Making a routine that leaves room for you</h3>
+                <p>
+                  Gentle ideas for adding small moments of care to a full day.
+                </p>
+                <span class="resource-source"
+                  >HAVEN GUIDE · DAILY WELLBEING</span
+                >
+              </div>
+              <button
+                class="save-resource"
+                data-id="gentle-routine"
+                data-title="Making a routine that leaves room for you"
+                aria-label="Save resource"
+              >
+                ♡
+              </button>
+            </article>
+            <article
+              class="resource-item"
+              data-category="support"
+              data-search="therapy counselor professional mental health find help"
+            >
+              <div class="resource-type type-peach">
+                GETTING SUPPORT <span>5 MIN READ</span>
+              </div>
+              <div class="resource-main">
+                <h3>What to expect when talking with a therapist</h3>
+                <p>
+                  What a first conversation can look like, and how to find a
+                  good fit.
+                </p>
+                <span class="resource-source"
+                  >HAVEN GUIDE · PROFESSIONAL SUPPORT</span
+                >
+              </div>
+              <button
+                class="save-resource"
+                data-id="therapy-first-step"
+                data-title="What to expect when talking with a therapist"
+                aria-label="Save resource"
+              >
+                ♡
+              </button>
+            </article>
+            <article
+              class="resource-item"
+              data-category="stress"
+              data-search="sleep rest tired overwhelmed"
+            >
+              <div class="resource-type type-lilac">
+                PRACTICE <span>3 MIN READ</span>
+              </div>
+              <div class="resource-main">
+                <h3>A softer landing at the end of the day</h3>
+                <p>Low-pressure ways to help your mind and body wind down.</p>
+                <span class="resource-source">HAVEN GUIDE · REST</span>
+              </div>
+              <button
+                class="save-resource"
+                data-id="soft-landing"
+                data-title="A softer landing at the end of the day"
+                aria-label="Save resource"
+              >
+                ♡
+              </button>
+            </article>
+            <article
+              class="resource-item"
+              data-category="care"
+              data-search="self compassion inner voice kindness"
+            >
+              <div class="resource-type type-green">
+                EVERYDAY CARE <span>4 MIN READ</span>
+              </div>
+              <div class="resource-main">
+                <h3>Practicing a kinder inner voice</h3>
+                <p>
+                  Try a more supportive response to the thoughts that are hard
+                  to carry.
+                </p>
+                <span class="resource-source"
+                  >HAVEN GUIDE · SELF COMPASSION</span
+                >
+              </div>
+              <button
+                class="save-resource"
+                data-id="kinder-voice"
+                data-title="Practicing a kinder inner voice"
+                aria-label="Save resource"
+              >
+                ♡
+              </button>
+            </article>
+            <article
+              class="resource-item"
+              data-category="support"
+              data-search="friend family talk difficult conversation"
+            >
+              <div class="resource-type type-peach">
+                GETTING SUPPORT <span>5 MIN READ</span>
+              </div>
+              <div class="resource-main">
+                <h3>How to tell someone you’re having a hard time</h3>
+                <p>
+                  Words to help start an honest conversation with a person you
+                  trust.
+                </p>
+                <span class="resource-source">HAVEN GUIDE · CONNECTION</span>
+              </div>
+              <button
+                class="save-resource"
+                data-id="start-conversation"
+                data-title="How to tell someone you’re having a hard time"
+                aria-label="Save resource"
+              >
+                ♡
+              </button>
+            </article>
+          </div>
+          <section class="urgent-panel" id="urgent-help">
+            <div class="urgent-icon">♡</div>
+            <div>
+              <span class="section-kicker">IF YOU NEED URGENT SUPPORT</span>
+              <h2>You deserve help right now.</h2>
+              <p>
+                If you may hurt yourself or someone else, call or text
+                <strong>988</strong> in the United States to reach the 988
+                Suicide & Crisis Lifeline. If you’re in immediate danger, call
+                your local emergency number.
+              </p>
+              <span class="urgent-note"
+                >Free and confidential, available 24/7 in the United
+                States.</span
+              >
+            </div>
+            <a class="button button-dark" href="tel:988"
+              >Call 988 <span>↗</span></a
+            >
+          </section>
+          <section class="professional-resource">
+            <div>
+              <span class="section-kicker">LOOKING FOR A PROFESSIONAL?</span>
+              <h2>Find mental health care near you.</h2>
+              <p>
+                Search treatment and support services by location with the U.S.
+                Substance Abuse and Mental Health Services Administration.
+              </p>
+            </div>
+            <a
+              class="button button-outline"
+              href="https://findtreatment.gov/locator"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Open FindTreatment.gov <span>↗</span></a
+            >
+          </section>
+          <footer class="page-footer">
+            <span
+              >These resources are for learning and support, not a substitute
+              for professional care.</span
+            ><a href="check-in.html">Take a moment to check in →</a>
+          </footer>
+        </section>
+      </main>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="supabase-client.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

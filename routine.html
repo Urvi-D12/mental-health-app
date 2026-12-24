@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f8f4" />
+    <title>Daily routine — Mindful</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="proposal.css" />
+  </head>
+  <body data-page="routine">
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="index.html"
+          ><span class="brand-mark"
+            ><svg viewBox="0 0 40 40" aria-hidden="true">
+              <path
+                d="M20 34C9 27 7 18 12 13c3-3 7-2 8 2 2-5 8-6 11-2 5 6-1 15-11 21Z"
+              />
+              <path d="M20 16v14" /></svg></span
+          ><span
+            >mindful<span class="brand-dot">.</span
+            ><small>YOUR WELLBEING SPACE</small></span
+          ></a
+        >
+        <div class="nav-label">YOUR SPACE</div>
+        <nav class="side-nav" aria-label="Main navigation">
+          <a class="nav-link" href="index.html"
+            ><span class="nav-icon">⌂</span>Home</a
+          ><a class="nav-link" href="activity.html"
+            ><span class="nav-icon">✳</span>Activities</a
+          ><a class="nav-link" href="check-in.html"
+            ><span class="nav-icon">☼</span>Daily check-in</a
+          ><a class="nav-link active" href="routine.html"
+            ><span class="nav-icon">◷</span>Daily routine</a
+          ><a class="nav-link" href="guidance.html"
+            ><span class="nav-icon">✎</span>Guidance</a
+          ><a class="nav-link" href="resources.html"
+            ><span class="nav-icon">▤</span>Resources</a
+          >
+        </nav>
+        <div class="nav-label nav-label-lower">ACCOUNT</div>
+        <nav class="side-nav">
+          <a class="nav-link" href="profile.html"
+            ><span class="nav-icon">◉</span>My profile</a
+          >
+        </nav>
+        <div class="sidebar-note">
+          <span class="note-spark">✳</span>
+          <p>Small steps count.<br /><strong>You’re doing enough.</strong></p>
+          <div class="note-line"></div>
+          <span class="note-caption">A gentle reminder for today</span>
+        </div>
+        <div class="sidebar-bottom">
+          <span class="online-dot"></span> A private space, just for you
+        </div>
+      </aside>
+      <main class="main-content">
+        <header class="topbar">
+          <div class="breadcrumb">
+            YOUR SPACE <span>/</span> <strong>DAILY ROUTINE</strong>
+          </div>
+          <a class="top-profile" href="profile.html"
+            ><span class="avatar avatar-small">J</span><span>Jordan</span
+            ><span class="chevron">⌄</span></a
+          >
+        </header>
+        <section class="page-wrap inner-page">
+          <div class="eyebrow">
+            <span class="sun-small">◷</span> NOTICE YOUR EVERYDAY RHYTHM
+          </div>
+          <h1 class="inner-title">
+            Care for the basics,<br /><em>one day at a time.</em>
+          </h1>
+          <p class="inner-lede">
+            A gentle log of the things that can shape how you feel. Every field
+            is optional.
+          </p>
+          <div class="routine-layout">
+            <section class="routine-main">
+              <form id="routine-form" class="routine-card">
+                <div class="routine-card-head">
+                  <div>
+                    <span class="section-kicker">TODAY’S ROUTINE</span>
+                    <h2 id="routine-date">A fresh page</h2>
+                  </div>
+                  <span class="routine-local"
+                    >Local until sign-in; then syncs to your account</span
+                  >
+                </div>
+                <div class="routine-fields">
+                  <label class="routine-field"
+                    ><span class="routine-field-icon">☾</span
+                    ><span class="routine-label">Sleep last night</span
+                    ><span class="routine-input"
+                      ><input
+                        id="sleep-hours"
+                        type="number"
+                        min="0"
+                        max="24"
+                        step="0.5"
+                        placeholder="—"
+                      /><small>hours</small></span
+                    ></label
+                  ><label class="routine-field"
+                    ><span class="routine-field-icon">♧</span
+                    ><span class="routine-label">Water today</span
+                    ><span class="routine-input"
+                      ><input
+                        id="water-cups"
+                        type="number"
+                        min="0"
+                        max="40"
+                        step="1"
+                        placeholder="—"
+                      /><small>cups</small></span
+                    ></label
+                  ><label class="routine-field"
+                    ><span class="routine-field-icon">↟</span
+                    ><span class="routine-label">Movement</span
+                    ><span class="routine-input"
+                      ><input
+                        id="movement-mins"
+                        type="number"
+                        min="0"
+                        max="1440"
+                        step="5"
+                        placeholder="—"
+                      /><small>minutes</small></span
+                    ></label
+                  >
+                </div>
+                <label class="routine-note-label"
+                  >Anything you want to remember?
+                  <textarea
+                    id="routine-note"
+                    rows="2"
+                    maxlength="240"
+                    placeholder="A walk, a stretch, a slower morning…"
+                  ></textarea>
+                </label>
+                <div class="routine-actions">
+                  <span id="routine-status" aria-live="polite"
+                    >No goal is too small.</span
+                  ><button class="button button-dark" type="submit">
+                    Save today <span>→</span>
+                  </button>
+                </div>
+              </form>
+              <section class="routine-card trends-card">
+                <div class="routine-card-head">
+                  <div>
+                    <span class="section-kicker">YOUR RECENT RHYTHM</span>
+                    <h2>Patterns, with no judgment.</h2>
+                  </div>
+                  <span class="trend-period">LAST 7 DAYS</span>
+                </div>
+                <div
+                  class="routine-chart"
+                  id="routine-chart"
+                  aria-label="Sleep, water and movement logged over the last seven days"
+                ></div>
+                <div class="routine-legend">
+                  <span><i class="sleep-key"></i>Sleep</span
+                  ><span><i class="water-key"></i>Water</span
+                  ><span><i class="move-key"></i>Movement</span>
+                </div>
+                <p class="chart-footnote">
+                  Your log is for noticing what helps you feel supported, not
+                  for hitting a perfect number.
+                </p>
+              </section>
+            </section>
+            <aside class="routine-side">
+              <section class="routine-goals-card">
+                <div class="routine-card-head">
+                  <div>
+                    <span class="section-kicker">YOUR GOALS</span>
+                    <h2>Small steps, your way.</h2>
+                  </div>
+                </div>
+                <p class="goals-intro">
+                  Make a personal goal, then check it off whenever you complete
+                  it. Your checklist starts fresh each day.
+                </p>
+                <form id="goal-form" class="goal-form">
+                  <label class="sr-only" for="goal-input">Write a goal</label
+                  ><input
+                    id="goal-input"
+                    maxlength="90"
+                    placeholder="What would you like to do?"
+                    required
+                  /><select id="goal-category" aria-label="Goal type">
+                    <option value="self-care">Everyday care</option>
+                    <option value="movement">
+                      Exercise & movement
+                    </option></select
+                  ><button class="button button-dark" type="submit">
+                    Add goal <span>＋</span>
+                  </button>
+                </form>
+                <div class="goal-suggestions">
+                  <span>IDEAS</span
+                  ><button
+                    type="button"
+                    data-goal-suggestion="Walk for 10 minutes"
+                    data-category="movement"
+                  >
+                    Walk for ___ minutes</button
+                  ><button
+                    type="button"
+                    data-goal-suggestion="Stretch a bit"
+                    data-category="movement"
+                  >
+                    Stretch a bit</button
+                  ><button
+                    type="button"
+                    data-goal-suggestion="Go on a short run"
+                    data-category="movement"
+                  >
+                    Go on a run</button
+                  ><button
+                    type="button"
+                    data-goal-suggestion="Drink a glass of water"
+                    data-category="self-care"
+                  >
+                    Drink some water
+                  </button>
+                </div>
+                <div
+                  id="routine-goals"
+                  class="goal-checklist"
+                  aria-live="polite"
+                ></div>
+              </section>
+              <div class="routine-insight">
+                <span class="section-kicker">A THOUGHT TO KEEP</span>
+                <p id="routine-insight-copy">
+                  Rest, movement, water, and connection can all look different
+                  from day to day.
+                </p>
+                <a href="guidance.html">Write a little about today →</a>
+              </div>
+            </aside>
+          </div>
+          <footer class="page-footer">
+            <span>Listen to your body. Your routine belongs to you.</span
+            ><a href="check-in.html">Check in with yourself →</a>
+          </footer>
+        </section>
+      </main>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="supabase-client.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

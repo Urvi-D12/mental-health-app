@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f8f4" />
+    <title>Guidance — Mindful</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="proposal.css" />
+  </head>
+  <body data-page="guidance">
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="index.html"
+          ><span class="brand-mark"
+            ><svg viewBox="0 0 40 40" aria-hidden="true">
+              <path
+                d="M20 34C9 27 7 18 12 13c3-3 7-2 8 2 2-5 8-6 11-2 5 6-1 15-11 21Z"
+              />
+              <path d="M20 16v14" /></svg></span
+          ><span
+            >mindful<span class="brand-dot">.</span
+            ><small>YOUR WELLBEING SPACE</small></span
+          ></a
+        >
+        <div class="nav-label">YOUR SPACE</div>
+        <nav class="side-nav" aria-label="Main navigation">
+          <a class="nav-link" href="index.html"
+            ><span class="nav-icon">⌂</span>Home</a
+          ><a class="nav-link" href="activity.html"
+            ><span class="nav-icon">✳</span>Activities</a
+          ><a class="nav-link" href="check-in.html"
+            ><span class="nav-icon">☼</span>Daily check-in</a
+          ><a class="nav-link" href="routine.html"
+            ><span class="nav-icon">◷</span>Daily routine</a
+          ><a class="nav-link active" href="guidance.html"
+            ><span class="nav-icon">✎</span>Guidance</a
+          ><a class="nav-link" href="resources.html"
+            ><span class="nav-icon">▤</span>Resources</a
+          >
+        </nav>
+        <div class="nav-label nav-label-lower">ACCOUNT</div>
+        <nav class="side-nav">
+          <a class="nav-link" href="profile.html"
+            ><span class="nav-icon">◉</span>My profile</a
+          >
+        </nav>
+        <div class="sidebar-note">
+          <span class="note-spark">✳</span>
+          <p>Small steps count.<br /><strong>You’re doing enough.</strong></p>
+          <div class="note-line"></div>
+          <span class="note-caption">A gentle reminder for today</span>
+        </div>
+        <div class="sidebar-bottom">
+          <span class="online-dot"></span> A private space, just for you
+        </div>
+      </aside>
+      <main class="main-content">
+        <header class="topbar">
+          <div class="breadcrumb">
+            YOUR SPACE <span>/</span> <strong>GUIDANCE</strong>
+          </div>
+          <a class="top-profile" href="profile.html"
+            ><span class="avatar avatar-small">J</span><span>Jordan</span
+            ><span class="chevron">⌄</span></a
+          >
+        </header>
+        <section class="page-wrap inner-page">
+          <div class="eyebrow">
+            <span class="sun-small">✎</span> MAKE ROOM FOR YOUR THOUGHTS
+          </div>
+          <h1 class="inner-title">
+            Put it into words.<br /><em>Find a next step.</em>
+          </h1>
+          <p class="inner-lede">
+            A private place to reflect. Start anywhere; you don’t need to make
+            it sound a certain way.
+          </p>
+          <div class="guidance-layout">
+            <section class="journal-card">
+              <div class="journal-card-head">
+                <span class="section-kicker">YOUR JOURNAL</span
+                ><span class="journal-private"
+                  >Local until sign-in; then syncs to your account</span
+                >
+              </div>
+              <label class="journal-prompt-label" for="journal-entry"
+                >What’s on your mind?</label
+              >
+              <p class="journal-prompt-hint">
+                You could write about a moment that felt heavy, something you’re
+                proud of, or what you need more of.
+              </p>
+              <textarea
+                id="journal-entry"
+                maxlength="1200"
+                rows="8"
+                placeholder="Start with a few words…"
+              ></textarea>
+              <div class="journal-foot">
+                <span id="journal-count">0 / 1200</span
+                ><button class="button button-dark" id="save-journal">
+                  Save reflection <span>→</span>
+                </button>
+              </div>
+              <div
+                class="journal-status"
+                id="journal-status"
+                aria-live="polite"
+              ></div>
+            </section>
+            <aside class="guidance-side">
+              <div class="reflection-card">
+                <span class="section-kicker">A GENTLE REFLECTION</span>
+                <div class="reflection-mark">✳</div>
+                <h2 id="reflection-title">
+                  You can take this one step at a time.
+                </h2>
+                <p id="reflection-copy">
+                  A small, kind action may be enough for this moment. What would
+                  feel manageable in the next ten minutes?
+                </p>
+                <button class="button button-outline" id="new-reflection">
+                  A different prompt <span>↻</span>
+                </button>
+              </div>
+              <div class="guidance-resource">
+                <span class="section-kicker">NEED MORE SUPPORT?</span>
+                <p>
+                  If something feels hard to carry alone, you deserve support
+                  from a trusted person or qualified professional.
+                </p>
+                <a href="resources.html">Explore trusted resources →</a>
+              </div>
+            </aside>
+          </div>
+          <section class="journal-history-card">
+            <div class="routine-card-head">
+              <div>
+                <span class="section-kicker">YOUR RECENT NOTES</span>
+                <h2>Thoughts you’ve saved</h2>
+              </div>
+              <span class="routine-local"
+                >Saved in this browser and synced after sign-in</span
+              >
+            </div>
+            <div id="journal-history" class="journal-history">
+              <p class="empty-saved">
+                Your saved reflections will appear here.
+              </p>
+            </div>
+          </section>
+          <footer class="page-footer">
+            <span>Reflection can help you notice what matters to you.</span
+            ><a href="check-in.html">Take a daily check-in →</a>
+          </footer>
+        </section>
+      </main>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="supabase-client.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

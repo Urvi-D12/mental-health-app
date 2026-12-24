@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f8f4" />
+    <title>Account — Mindful</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="proposal.css" />
+  </head>
+  <body data-page="account">
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="index.html"
+          ><span class="brand-mark"
+            ><svg viewBox="0 0 40 40" aria-hidden="true">
+              <path
+                d="M20 34C9 27 7 18 12 13c3-3 7-2 8 2 2-5 8-6 11-2 5 6-1 15-11 21Z"
+              />
+              <path d="M20 16v14" /></svg></span
+          ><span
+            >mindful<span class="brand-dot">.</span
+            ><small>YOUR WELLBEING SPACE</small></span
+          ></a
+        >
+        <div class="nav-label">YOUR SPACE</div>
+        <nav class="side-nav" aria-label="Main navigation">
+          <a class="nav-link" href="index.html"
+            ><span class="nav-icon">⌂</span>Home</a
+          ><a class="nav-link" href="activity.html"
+            ><span class="nav-icon">✳</span>Activities</a
+          ><a class="nav-link" href="check-in.html"
+            ><span class="nav-icon">☼</span>Daily check-in</a
+          ><a class="nav-link" href="routine.html"
+            ><span class="nav-icon">◷</span>Daily routine</a
+          ><a class="nav-link" href="guidance.html"
+            ><span class="nav-icon">✎</span>Guidance</a
+          ><a class="nav-link" href="resources.html"
+            ><span class="nav-icon">▤</span>Resources</a
+          >
+        </nav>
+        <div class="nav-label nav-label-lower">ACCOUNT</div>
+        <nav class="side-nav">
+          <a class="nav-link" href="profile.html"
+            ><span class="nav-icon">◉</span>My profile</a
+          >
+        </nav>
+        <div class="sidebar-note">
+          <span class="note-spark">✳</span>
+          <p>Small steps count.<br /><strong>You’re doing enough.</strong></p>
+          <div class="note-line"></div>
+          <span class="note-caption">A gentle reminder for today</span>
+        </div>
+        <div class="sidebar-bottom">
+          <span class="online-dot"></span> A private space, just for you
+        </div>
+      </aside>
+      <main class="main-content">
+        <header class="topbar">
+          <div class="breadcrumb">
+            YOUR SPACE <span>/</span> <strong>ACCOUNT</strong>
+          </div>
+          <a class="top-profile" href="account.html"
+            ><span class="avatar avatar-small">↗</span><span>Sign in</span
+            ><span class="chevron">⌄</span></a
+          >
+        </header>
+        <section class="page-wrap inner-page account-page">
+          <div class="eyebrow">
+            <span class="sun-small">◉</span> YOUR PRIVATE SPACE
+          </div>
+          <h1 class="inner-title">
+            Your wellbeing,<br /><em>yours to keep.</em>
+          </h1>
+          <p class="inner-lede">
+            Sign in to safely sync your Mindful entries across your devices.
+          </p>
+          <div class="account-layout">
+            <section class="account-card">
+              <div id="auth-forms">
+                <div
+                  class="account-tabs"
+                  role="group"
+                  aria-label="Account options"
+                >
+                  <button type="button" data-auth-mode="login" class="active">
+                    Sign in</button
+                  ><button type="button" data-auth-mode="signup">
+                    Create account
+                  </button>
+                </div>
+                <div class="account-form-heading">
+                  <span class="section-kicker">YOUR ACCOUNT</span>
+                  <h2 id="auth-form-title">Welcome back.</h2>
+                  <p id="auth-form-description">
+                    Sign in to sync your Mindful entries and continue your
+                    personal routine.
+                  </p>
+                </div>
+                <form id="login-form" class="account-form">
+                  <label
+                    >Email address<input
+                      name="email"
+                      type="email"
+                      autocomplete="email"
+                      required
+                      placeholder="you@example.com" /></label
+                  ><label
+                    >Password<input
+                      name="password"
+                      type="password"
+                      autocomplete="current-password"
+                      required
+                      placeholder="Your password" /></label
+                  ><button
+                    class="text-action"
+                    type="button"
+                    data-auth-mode="reset"
+                  >
+                    Forgot password?</button
+                  ><button
+                    class="button button-dark account-submit"
+                    type="submit"
+                  >
+                    Sign in <span>→</span>
+                  </button>
+                </form>
+                <form id="signup-form" class="account-form" hidden>
+                  <label
+                    >Your name<input
+                      name="name"
+                      type="text"
+                      autocomplete="name"
+                      required
+                      placeholder="How should we greet you?" /></label
+                  ><label
+                    >Email address<input
+                      name="email"
+                      type="email"
+                      autocomplete="email"
+                      required
+                      placeholder="you@example.com" /></label
+                  ><label
+                    >Password<input
+                      name="password"
+                      type="password"
+                      autocomplete="new-password"
+                      minlength="8"
+                      required
+                      placeholder="At least 8 characters" /></label
+                  ><label
+                    >Confirm password<input
+                      name="confirm-password"
+                      type="password"
+                      autocomplete="new-password"
+                      minlength="8"
+                      required
+                      placeholder="Enter it again" /></label
+                  ><button
+                    class="button button-dark account-submit"
+                    type="submit"
+                  >
+                    Create my account <span>→</span></button
+                  ><button
+                    class="text-action"
+                    type="button"
+                    id="resend-confirmation"
+                    hidden
+                  >
+                    Resend confirmation email
+                  </button>
+                </form>
+                <form id="reset-form" class="account-form" hidden>
+                  <label
+                    >Email address<input
+                      name="email"
+                      type="email"
+                      autocomplete="email"
+                      required
+                      placeholder="you@example.com" /></label
+                  ><button
+                    class="button button-dark account-submit"
+                    type="submit"
+                  >
+                    Send reset link <span>→</span></button
+                  ><button
+                    class="text-action back-to-login"
+                    type="button"
+                    data-auth-mode="login"
+                  >
+                    Back to sign in
+                  </button>
+                </form>
+                <form id="update-password-form" class="account-form" hidden>
+                  <label
+                    >New password<input
+                      name="password"
+                      type="password"
+                      autocomplete="new-password"
+                      minlength="8"
+                      required
+                      placeholder="At least 8 characters" /></label
+                  ><button
+                    class="button button-dark account-submit"
+                    type="submit"
+                  >
+                    Update password <span>→</span>
+                  </button>
+                </form>
+                <p
+                  id="auth-message"
+                  class="auth-message"
+                  role="status"
+                  aria-live="polite"
+                ></p>
+                <p class="account-consent">
+                  When you sign in, new check-ins, journal reflections, routine
+                  logs, profile details, and activity progress are sent to this
+                  Mindful Supabase project and stored under your account.
+                  Entries saved while signed out remain separate until you
+                  choose to import them.
+                </p>
+              </div>
+              <div id="auth-connected" hidden>
+                <span class="section-kicker">CONNECTED</span>
+                <h2>Your private space is ready.</h2>
+                <p class="connected-email">
+                  Signed in as <strong id="auth-email-display"></strong>
+                </p>
+                <p class="connected-copy">
+                  New Mindful entries you save will sync to your account. Your
+                  rows are protected so other accounts cannot read them.
+                </p>
+                <p
+                  id="connected-message"
+                  class="auth-message"
+                  role="status"
+                  aria-live="polite"
+                ></p>
+                <div id="import-local-panel" class="import-panel" hidden>
+                  <div class="section-kicker">BROWSER ENTRIES FOUND</div>
+                  <p id="import-local-summary"></p>
+                  <p>
+                    They are still only in this browser. Import them into this
+                    account if you want them synced.
+                  </p>
+                  <button
+                    type="button"
+                    class="button button-outline"
+                    id="import-local-button"
+                  >
+                    Review and import entries <span>→</span>
+                  </button>
+                </div>
+                <a class="button button-dark" href="index.html"
+                  >Go to my space <span>→</span></a
+                ><button
+                  type="button"
+                  class="button button-text account-signout"
+                  id="auth-signout"
+                >
+                  Sign out
+                </button>
+              </div>
+            </section>
+            <aside class="account-aside">
+              <div class="account-security-mark">✳</div>
+              <span class="section-kicker">PRIVATE BY DESIGN</span>
+              <h2>Your entries belong to your account.</h2>
+              <p>
+                Mindful uses Supabase Auth for your sign-in and a database
+                policy that limits each account to its own saved data.
+              </p>
+              <div class="account-security-line"></div>
+              <span class="security-note"
+                >Your password is handled by Supabase Auth. Mindful never stores
+                it in the app database.</span
+              >
+            </aside>
+          </div>
+          <footer class="page-footer">
+            <span>Sign in only on a device you trust.</span
+            ><a href="resources.html"
+              >Need support right now? View resources →</a
+            >
+          </footer>
+        </section>
+      </main>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="supabase-client.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

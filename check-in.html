@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f8f4" />
+    <title>Daily check-in </title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="proposal.css" />
+  </head>
+  <body data-page="check-in">
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="index.html"
+          ><span class="brand-mark"
+            ><svg viewBox="0 0 40 40" aria-hidden="true">
+              <path
+                d="M20 34C9 27 7 18 12 13c3-3 7-2 8 2 2-5 8-6 11-2 5 6-1 15-11 21Z"
+              />
+              <path d="M20 16v14" /></svg></span
+          ><span
+            >mindful<span class="brand-dot">.</span
+            ><small>YOUR WELLBEING SPACE</small></span
+          ></a
+        >
+        <div class="nav-label">YOUR SPACE</div>
+        <nav class="side-nav" aria-label="Main navigation">
+          <a class="nav-link" href="index.html"
+            ><span class="nav-icon">⌂</span>Home</a
+          ><a class="nav-link" href="activity.html"
+            ><span class="nav-icon">✳</span>Activities</a
+          ><a class="nav-link active" href="check-in.html"
+            ><span class="nav-icon">☼</span>Daily check-in</a
+          ><a class="nav-link" href="resources.html"
+            ><span class="nav-icon">▤</span>Resources</a
+          >
+        </nav>
+        <div class="nav-label nav-label-lower">ACCOUNT</div>
+        <nav class="side-nav">
+          <a class="nav-link" href="profile.html"
+            ><span class="nav-icon">◉</span>My profile</a
+          >
+        </nav>
+        <div class="sidebar-note">
+          <span class="note-spark">✳</span>
+          <p>Small steps count.<br /><strong>You’re doing enough.</strong></p>
+          <div class="note-line"></div>
+          <span class="note-caption">A gentle reminder for today</span>
+        </div>
+        <div class="sidebar-bottom">
+          <span class="online-dot"></span> A private space, just for you
+        </div>
+      </aside>
+      <main class="main-content">
+        <header class="topbar">
+          <div class="breadcrumb">
+            YOUR SPACE <span>/</span> <strong>DAILY CHECK-IN</strong>
+          </div>
+          <a class="top-profile" href="profile.html"
+            ><span class="avatar avatar-small">J</span><span>Jordan</span
+            ><span class="chevron">⌄</span></a
+          >
+        </header>
+        <section class="page-wrap inner-page checkin-page">
+          <div class="eyebrow">
+            <span class="sun-small">☼</span> A MOMENT FOR YOU
+          </div>
+          <div class="checkin-heading">
+            <div>
+              <h1 class="inner-title">
+                How are you<br /><em>feeling today?</em>
+              </h1>
+              <p class="inner-lede">
+                There’s no right answer. Just notice what’s here.
+              </p>
+            </div>
+            <div class="checkin-art">
+              <span>✳</span><i></i><b></b><small>CHECK IN WITH KINDNESS</small>
+            </div>
+          </div>
+          <form id="checkin-form">
+            <div class="checkin-panel">
+              <div class="wizard-progress">
+                <span class="wizard-step active" data-step-dot="1">01</span
+                ><i></i><span class="wizard-step" data-step-dot="2">02</span
+                ><i></i><span class="wizard-step" data-step-dot="3">03</span>
+              </div>
+              <section class="checkin-step active" data-step="1">
+                <div class="step-heading">
+                  <span class="step-num">01</span>
+                  <div>
+                    <h2>What feels closest right now?</h2>
+                    <p>Choose one, or choose what fits best for you.</p>
+                  </div>
+                </div>
+                <div
+                  class="mood-options"
+                  role="group"
+                  aria-label="Choose your mood"
+                >
+                  <button type="button" class="mood-option" data-mood="Great">
+                    <span class="mood-face face-great">☺</span
+                    ><span>Great</span></button
+                  ><button type="button" class="mood-option" data-mood="Good">
+                    <span class="mood-face face-good">◡</span
+                    ><span>Good</span></button
+                  ><button type="button" class="mood-option" data-mood="Okay">
+                    <span class="mood-face face-okay">‒</span
+                    ><span>Okay</span></button
+                  ><button type="button" class="mood-option" data-mood="Low">
+                    <span class="mood-face face-low">⌢</span
+                    ><span>Low</span></button
+                  ><button type="button" class="mood-option" data-mood="Tough">
+                    <span class="mood-face face-tough">☹</span
+                    ><span>Tough</span>
+                  </button>
+                </div>
+                <div class="step-divider"></div>
+                <div class="step-heading">
+                  <span class="step-num">02</span>
+                  <div>
+                    <h2>How much stress are you carrying?</h2>
+                    <p>Move the slider to what feels true for you.</p>
+                  </div>
+                </div>
+                <label class="scale-label" for="stress-level"
+                  ><span>Stress level</span
+                  ><strong id="stress-value">5</strong></label
+                ><input
+                  id="stress-level"
+                  class="mood-slider stress-slider"
+                  type="range"
+                  min="0"
+                  max="10"
+                  value="5"
+                />
+                <div class="range-captions">
+                  <span>Very little</span><span>A lot</span>
+                </div>
+                <div class="wizard-actions">
+                  <span>Step 1 of 3</span
+                  ><button
+                    type="button"
+                    class="button button-dark wizard-next"
+                    data-next="2"
+                  >
+                    Continue <span>→</span>
+                  </button>
+                </div>
+              </section>
+              <section class="checkin-step" data-step="2" hidden>
+                <div class="step-heading">
+                  <span class="step-num">02</span>
+                  <div>
+                    <h2>How much happiness or lightness is here?</h2>
+                    <p>There’s no score to aim for. This is just a snapshot.</p>
+                  </div>
+                </div>
+                <label class="scale-label" for="happiness-level"
+                  ><span>Happiness level</span
+                  ><strong id="happiness-value">5</strong></label
+                ><input
+                  id="happiness-level"
+                  class="mood-slider happy-slider"
+                  type="range"
+                  min="0"
+                  max="10"
+                  value="5"
+                />
+                <div class="range-captions">
+                  <span>Very little</span><span>A lot</span>
+                </div>
+                <div class="step-divider"></div>
+                <div class="step-heading">
+                  <span class="step-num">03</span>
+                  <div>
+                    <h2>What might you need today?</h2>
+                    <p>Pick anything that feels supportive.</p>
+                  </div>
+                </div>
+                <div class="need-options">
+                  <button type="button" class="need-chip">A little rest</button
+                  ><button type="button" class="need-chip">
+                    To feel connected</button
+                  ><button type="button" class="need-chip">
+                    Some fresh air</button
+                  ><button type="button" class="need-chip">A small win</button
+                  ><button type="button" class="need-chip">
+                    Time to myself</button
+                  ><button type="button" class="need-chip">
+                    I’m not sure yet
+                  </button>
+                </div>
+                <div class="wizard-actions">
+                  <button
+                    type="button"
+                    class="button button-text wizard-back"
+                    data-back="1"
+                  >
+                    ← Back</button
+                  ><span>Step 2 of 3</span
+                  ><button
+                    type="button"
+                    class="button button-dark wizard-next"
+                    data-next="3"
+                  >
+                    Continue <span>→</span>
+                  </button>
+                </div>
+              </section>
+              <section class="checkin-step" data-step="3" hidden>
+                <div class="step-heading">
+                  <span class="step-num">03</span>
+                  <div>
+                    <h2>Anything you want to remember?</h2>
+                    <p>
+                      This note is just for you. It’s okay to leave it blank.
+                    </p>
+                  </div>
+                </div>
+                <textarea
+                  id="checkin-note"
+                  placeholder="Write a thought, a moment, or a kind word to yourself…"
+                  rows="4"
+                  maxlength="400"
+                ></textarea>
+                <div class="textarea-foot">
+                  <span>Private to you</span
+                  ><span id="note-count">0 / 400</span>
+                </div>
+                <div class="wizard-actions">
+                  <button
+                    type="button"
+                    class="button button-text wizard-back"
+                    data-back="2"
+                  >
+                    ← Back</button
+                  ><span>Step 3 of 3</span
+                  ><button
+                    class="button button-dark"
+                    type="submit"
+                    id="save-checkin"
+                  >
+                    Finish check-in <span>→</span>
+                  </button>
+                </div>
+              </section>
+              <p class="save-note checkin-privacy">
+                Saved here; sign in to sync across devices.
+              </p>
+            </div>
+          </form>
+          <section class="checkin-confirm" hidden>
+            <div class="confirm-mark">✓</div>
+            <span class="section-kicker">THANK YOU FOR SHOWING UP</span>
+            <h2>That’s enough for today.</h2>
+            <p class="confirm-summary"></p>
+            <p>
+              Your check-in is saved here. Sign in to sync it across devices. Be
+              gentle with yourself.
+            </p>
+            <div class="confirm-links">
+              <a class="button button-dark" href="activity.html"
+                >Choose a small activity <span>→</span></a
+              ><button class="button button-text" id="edit-checkin">
+                Edit my check-in
+              </button>
+            </div>
+          </section>
+          <footer class="page-footer">
+            <span>Checking in is an act of care, not a test.</span
+            ><a href="guidance.html"
+              >Want to write more? Visit your journal →</a
+            >
+          </footer>
+        </section>
+      </main>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="supabase-client.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

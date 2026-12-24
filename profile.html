@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f8f4" />
+    <title>My profile — Mindful</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="proposal.css" />
+  </head>
+  <body data-page="profile">
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="index.html"
+          ><span class="brand-mark"
+            ><svg viewBox="0 0 40 40" aria-hidden="true">
+              <path
+                d="M20 34C9 27 7 18 12 13c3-3 7-2 8 2 2-5 8-6 11-2 5 6-1 15-11 21Z"
+              />
+              <path d="M20 16v14" /></svg></span
+          ><span
+            >mindful<span class="brand-dot">.</span
+            ><small>YOUR WELLBEING SPACE</small></span
+          ></a
+        >
+        <div class="nav-label">YOUR SPACE</div>
+        <nav class="side-nav" aria-label="Main navigation">
+          <a class="nav-link" href="index.html"
+            ><span class="nav-icon">⌂</span>Home</a
+          ><a class="nav-link" href="activity.html"
+            ><span class="nav-icon">✳</span>Activities</a
+          ><a class="nav-link" href="check-in.html"
+            ><span class="nav-icon">☼</span>Daily check-in</a
+          ><a class="nav-link" href="resources.html"
+            ><span class="nav-icon">▤</span>Resources</a
+          >
+        </nav>
+        <div class="nav-label nav-label-lower">ACCOUNT</div>
+        <nav class="side-nav">
+          <a class="nav-link active" href="profile.html"
+            ><span class="nav-icon">◉</span>My profile</a
+          >
+        </nav>
+        <div class="sidebar-note">
+          <span class="note-spark">✳</span>
+          <p>Small steps count.<br /><strong>You’re doing enough.</strong></p>
+          <div class="note-line"></div>
+          <span class="note-caption">A gentle reminder for today</span>
+        </div>
+        <div class="sidebar-bottom">
+          <span class="online-dot"></span> A private space, just for you
+        </div>
+      </aside>
+      <main class="main-content">
+        <header class="topbar">
+          <div class="breadcrumb">
+            YOUR SPACE <span>/</span> <strong>MY PROFILE</strong>
+          </div>
+          <a class="top-profile" href="profile.html"
+            ><span class="avatar avatar-small">J</span><span>Jordan</span
+            ><span class="chevron">⌄</span></a
+          >
+        </header>
+        <section class="page-wrap inner-page">
+          <div class="eyebrow">
+            <span class="sun-small">◉</span> YOUR SPACE, YOUR WAY
+          </div>
+          <h1 class="inner-title">
+            A space that feels<br /><em>like yours.</em>
+          </h1>
+          <p class="inner-lede">Keep the things that support you close.</p>
+          <div class="profile-layout">
+            <section class="profile-main">
+              <div class="profile-card">
+                <div class="profile-card-head">
+                  <span class="section-kicker">YOUR PROFILE</span
+                  ><button class="edit-toggle" id="edit-profile">
+                    Edit details
+                  </button>
+                </div>
+                <div class="profile-person">
+                  <div class="avatar avatar-large" id="profile-initial">M</div>
+                  <div>
+                    <h2 id="profile-display-name">Your name</h2>
+                    <p id="profile-email">Add an email address</p>
+                  </div>
+                  <span class="member-since">MEMBER SINCE 2025</span>
+                </div>
+                <div class="profile-fields">
+                  <label
+                    >What should we call you?<input
+                      id="profile-name"
+                      value=""
+                      placeholder="Your name"
+                      disabled /></label
+                  ><label
+                    >Email address<input
+                      id="profile-email-input"
+                      value=""
+                      placeholder="you@example.com"
+                      type="email"
+                      disabled /></label
+                  ><label
+                    >About you<input
+                      id="profile-bio"
+                      value=""
+                      placeholder="A little about you"
+                      maxlength="120"
+                      disabled /></label
+                  ><label
+                    >Your avatar<select id="profile-avatar" disabled>
+                      <option value="">Initial from your name</option>
+                      <option value="J">J · Initial</option>
+                      <option value="🌿">🌿 · Leaf</option>
+                      <option value="☀️">☀️ · Sun</option>
+                      <option value="🌙">🌙 · Moon</option>
+                      <option value="🌼">🌼 · Flower</option>
+                    </select></label
+                  >
+                </div>
+                <div class="profile-card-foot">
+                  <span>Saved locally and synced when you sign in.</span
+                  ><button class="button button-dark" id="save-profile" hidden>
+                    Save changes <span>→</span>
+                  </button>
+                </div>
+              </div>
+              <div class="preferences-card">
+                <div class="section-kicker">YOUR PREFERENCES</div>
+                <h2>Make Mindful work for you.</h2>
+                <p>Choose the kind of support you’d like to see.</p>
+                <div class="preference-row">
+                  <div>
+                    <strong>Gentle daily reminders</strong
+                    ><span>Keep small moments of care on your radar.</span>
+                  </div>
+                  <label class="switch"
+                    ><input type="checkbox" id="pref-reminders" checked /><span
+                      class="slider"
+                    ></span
+                  ></label>
+                </div>
+                <div class="preference-row">
+                  <div>
+                    <strong>Show grounding activities first</strong
+                    ><span
+                      >Bring calming practices to the top of your list.</span
+                    >
+                  </div>
+                  <label class="switch"
+                    ><input type="checkbox" id="pref-grounding" /><span
+                      class="slider"
+                    ></span
+                  ></label>
+                </div>
+                <div class="preference-row">
+                  <div>
+                    <strong>Encouraging messages</strong
+                    ><span>A kind note when you open your space.</span>
+                  </div>
+                  <label class="switch"
+                    ><input type="checkbox" id="pref-messages" checked /><span
+                      class="slider"
+                    ></span
+                  ></label>
+                </div>
+                <div class="theme-preferences">
+                  <strong>Interface colors</strong
+                  ><span>Choose a softer accent for your space.</span>
+                  <div
+                    class="theme-options"
+                    role="group"
+                    aria-label="Choose interface colors"
+                  >
+                    <button
+                      type="button"
+                      class="theme-swatch theme-sage selected"
+                      data-theme="sage"
+                      aria-label="Sage theme"
+                    ></button
+                    ><button
+                      type="button"
+                      class="theme-swatch theme-lavender"
+                      data-theme="lavender"
+                      aria-label="Lavender theme"
+                    ></button
+                    ><button
+                      type="button"
+                      class="theme-swatch theme-sand"
+                      data-theme="sand"
+                      aria-label="Sand theme"
+                    ></button>
+                  </div>
+                </div>
+                <div
+                  class="save-status"
+                  id="preferences-status"
+                  aria-live="polite"
+                ></div>
+              </div>
+            </section>
+            <aside class="profile-aside">
+              <div class="streak-card">
+                <span class="section-kicker">YOUR JOURNEY</span>
+                <div class="streak-number" id="checkin-total">0</div>
+                <strong>check-ins saved</strong>
+                <p>
+                  Every time you pause to notice how you’re doing, you’re
+                  building self-understanding.
+                </p>
+                <a href="check-in.html">Make a check-in <span>→</span></a>
+              </div>
+              <div class="saved-card">
+                <div class="section-kicker">YOUR SAVED RESOURCES</div>
+                <div class="saved-list" id="saved-list">
+                  <p class="empty-saved">
+                    Your saved resources will appear here.
+                  </p>
+                </div>
+                <a class="saved-link" href="resources.html"
+                  >Find something helpful →</a
+                >
+              </div>
+            </aside>
+          </div>
+          <footer class="page-footer">
+            <span>You can update your preferences whenever you need.</span
+            ><a href="resources.html"
+              >Questions about support? Browse resources →</a
+            >
+          </footer>
+        </section>
+      </main>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="supabase-client.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
