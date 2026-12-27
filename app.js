@@ -174,14 +174,16 @@
     let breathTimer = null,
       sensesTimer = null,
       mindfulTimer = null,
-      stretchTimer = null;
+      stretchTimer = null,
+      bodyResetTimer = null;
     let breathSession = null,
       sensesSession = null,
       noteSession = null,
       mindfulSession = null,
       gratitudeSession = null,
       bubbleSession = null,
-      stretchSession = null;
+      stretchSession = null,
+      bodyResetSession = null;
     let voiceEnabled = read("mindful-voice", true);
     const speakCalm = (text) => {
       if (!voiceEnabled || !("speechSynthesis" in window)) return;
@@ -205,7 +207,7 @@
     const setVoiceEnabled = (enabled) => {
       voiceEnabled = enabled;
       write("mindful-voice", enabled);
-      ["breath", "senses", "stretch"].forEach((name) => {
+      ["breath", "senses", "stretch", "body-reset"].forEach((name) => {
         const button = $(`#${name}-voice-toggle`);
         if (button) {
           button.textContent = `Voice guidance: ${voiceEnabled ? "on" : "off"}`;
@@ -257,6 +259,10 @@
     const clearStretchTimer = () => {
       if (stretchTimer) clearInterval(stretchTimer);
       stretchTimer = null;
+    };
+    const clearBodyResetTimer = () => {
+      if (bodyResetTimer) clearInterval(bodyResetTimer);
+      bodyResetTimer = null;
     };
     const saveNoteDraft = () => {
       if (!noteSession) return;
@@ -373,7 +379,7 @@
       "hope",
       "begin",
     ];
-    const renderBubbles = () => {
+    const renderBubbles = (arrivingId = null) => {
       const field = $("#bubble-field");
       field.innerHTML = "";
       $("#bubble-score").textContent = `${bubbleSession.popped} / 12`;
@@ -381,23 +387,35 @@
       bubbleSession.bubbles.forEach((b) => {
         const button = document.createElement("button");
         button.type = "button";
-        button.className = "play-bubble";
+        button.className = `play-bubble${b.id === arrivingId ? " arriving" : ""}`;
         button.textContent = b.word;
         button.style.left = `${b.x}%`;
         button.style.top = `${b.y}%`;
         button.style.setProperty("--float-delay", `${b.delay}s`);
         button.setAttribute("aria-label", `Pop ${b.word} bubble`);
         button.addEventListener("click", () => {
-          bubbleSession.popped++;
-          bubbleSession.bubbles = bubbleSession.bubbles.filter(
-            (item) => item.id !== b.id,
+          button.disabled = true;
+          button.classList.add("popping");
+          button.addEventListener(
+            "animationend",
+            () => {
+              bubbleSession.popped++;
+              bubbleSession.bubbles = bubbleSession.bubbles.filter(
+                (item) => item.id !== b.id,
+              );
+              let arrivingId = null;
+              if (bubbleSession.popped < 12) {
+                addBubble();
+                arrivingId = bubbleSession.bubbles.at(-1)?.id ?? null;
+              }
+              if (bubbleSession.popped >= 12) {
+                $("#bubble-game-running").hidden = true;
+                $("#bubble-game-complete").hidden = false;
+              } else renderBubbles(arrivingId);
+              saveFlow(activeActivity, bubbleSession);
+            },
+            { once: true },
           );
-          if (bubbleSession.popped < 12) addBubble();
-          if (bubbleSession.popped >= 12) {
-            $("#bubble-game-running").hidden = true;
-            $("#bubble-game-complete").hidden = false;
-          } else renderBubbles();
-          saveFlow(activeActivity, bubbleSession);
         });
         field.append(button);
       });
@@ -444,6 +462,87 @@
         "✳",
       ],
     ];
+    const bodyResetSteps = [
+      [
+        "Let your shoulders soften",
+        "Let your hands rest. Slowly roll your shoulders back once or twice, then let them be still. Keep the movement small and comfortable.",
+        "〰",
+      ],
+      [
+        "Reach and breathe",
+        "If it feels good, lift your arms a little or reach forward. Stay where you feel comfortable and take a couple of easy breaths.",
+        "↗",
+      ],
+      [
+        "Release and notice",
+        "Lower your arms and let your hands rest. Notice how your shoulders and back feel. There is nothing else you need to do.",
+        "✳",
+      ],
+    ];
+    const renderBodyReset = () => {
+      const [title, cue, mark] = bodyResetSteps[bodyResetSession.stepIndex];
+      $("#body-reset-setup").hidden = !!bodyResetSession.begun;
+      $("#body-reset-running").hidden =
+        !bodyResetSession.begun || bodyResetSession.finished;
+      $("#body-reset-complete").hidden = !bodyResetSession.finished;
+      $("#body-reset-step-label").textContent =
+        `STEP ${bodyResetSession.stepIndex + 1} OF ${bodyResetSteps.length}`;
+      $("#body-reset-step-mark").textContent = mark;
+      $("#body-reset-step-title").textContent = title;
+      $("#body-reset-step-cue").textContent = cue;
+      $("#body-reset-seconds").textContent = bodyResetSession.secondsLeft;
+      $("#body-reset-ring").style.setProperty(
+        "--timer-progress",
+        `${(bodyResetSession.secondsLeft / 20) * 360}deg`,
+      );
+      $("#body-reset-track").style.width =
+        `${((bodyResetSession.stepIndex + (20 - bodyResetSession.secondsLeft) / 20) / bodyResetSteps.length) * 100}%`;
+      $("#body-reset-pause").textContent = bodyResetSession.running
+        ? "Pause"
+        : "Resume";
+      $("#body-reset-back").disabled = bodyResetSession.stepIndex === 0;
+      $("#body-reset-next").innerHTML =
+        bodyResetSession.stepIndex === bodyResetSteps.length - 1
+          ? "Finish <span>✓</span>"
+          : "Next step <span>→</span>";
+    };
+    const speakBodyReset = () => {
+      if (!voiceEnabled) return;
+      const [title, cue] = bodyResetSteps[bodyResetSession.stepIndex];
+      speakCalm(`${title}. ${cue}`);
+    };
+    const finishBodyReset = () => {
+      clearBodyResetTimer();
+      if ("speechSynthesis" in window) speechSynthesis.cancel();
+      bodyResetSession.running = false;
+      bodyResetSession.finished = true;
+      renderBodyReset();
+      saveFlow(activeActivity, bodyResetSession);
+    };
+    const startBodyResetTimer = (say = true) => {
+      clearBodyResetTimer();
+      bodyResetSession.running = true;
+      renderBodyReset();
+      if (say) speakBodyReset();
+      saveFlow(activeActivity, bodyResetSession);
+      bodyResetTimer = setInterval(() => {
+        bodyResetSession.secondsLeft = Math.max(
+          0,
+          bodyResetSession.secondsLeft - 1,
+        );
+        if (!bodyResetSession.secondsLeft) {
+          if (bodyResetSession.stepIndex === bodyResetSteps.length - 1) {
+            finishBodyReset();
+            return;
+          }
+          bodyResetSession.stepIndex++;
+          bodyResetSession.secondsLeft = 20;
+          renderBodyReset();
+          speakBodyReset();
+        } else renderBodyReset();
+        saveFlow(activeActivity, bodyResetSession);
+      }, 1000);
+    };
     const speakStretch = () => {
       if (!voiceEnabled) return;
       if (!("speechSynthesis" in window)) {
@@ -557,6 +656,7 @@
       clearSensesTimer();
       clearMindfulTimer();
       clearStretchTimer();
+      clearBodyResetTimer();
       if (activeActivity === "bubble-breathing" && breathSession) {
         breathSession.running = false;
         saveFlow(activeActivity, breathSession);
@@ -584,6 +684,10 @@
         stretchSession.running = false;
         saveFlow(activeActivity, stretchSession);
       }
+      if (activeActivity === "gentle-body-reset" && bodyResetSession) {
+        bodyResetSession.running = false;
+        saveFlow(activeActivity, bodyResetSession);
+      }
       if ("speechSynthesis" in window) speechSynthesis.cancel();
       modal.hidden = true;
       document.body.style.overflow = "";
@@ -592,12 +696,17 @@
       $(".modal-generic").hidden = panel !== "generic";
       $("#breath-panel").hidden = panel !== "breath";
       $("#senses-panel").hidden = panel !== "senses";
-      ["note", "mindful", "gratitude", "bubble-game", "stretch"].forEach(
-        (name) => {
+      [
+        "note",
+        "mindful",
+        "gratitude",
+        "bubble-game",
+        "stretch",
+        "body-reset",
+      ].forEach((name) => {
           const el = $(`#${name}-panel`);
           if (el) el.hidden = panel !== name;
-        },
-      );
+        });
       modal
         .querySelector(".modal-card")
         .classList.toggle("guided-modal", panel !== "generic");
@@ -893,6 +1002,20 @@
           $("#bubble-game-running").hidden = bubbleSession.popped >= 12;
           $("#bubble-game-complete").hidden = bubbleSession.popped < 12;
           renderBubbles();
+        } else if (button.dataset.kindActivity === "body-reset") {
+          showPanel("body-reset");
+          bodyResetSession = record.flow || {
+            stepIndex: 0,
+            secondsLeft: 20,
+            begun: false,
+            running: false,
+            finished: false,
+          };
+          bodyResetSession.running = false;
+          $("#body-reset-start").textContent = bodyResetSession.begun
+            ? "Resume body reset →"
+            : "Begin gently →";
+          renderBodyReset();
         } else if (button.dataset.kindActivity === "stretch") {
           showPanel("stretch");
           stretchSession = record.flow || {
@@ -913,10 +1036,6 @@
         } else showPanel("generic");
         modal.hidden = false;
         document.body.style.overflow = "hidden";
-        if (button.dataset.activity === "Gentle body reset")
-          speakCalm(
-            "Let your shoulders soften. Roll them gently back a few times, if that feels comfortable. Reach your arms up only as far as feels good, take an easy breath, and let them rest. There is no need to hurry.",
-          );
         if (
           ![
             "breath",
@@ -926,6 +1045,7 @@
             "gratitude",
             "bubble-game",
             "stretch",
+            "body-reset",
           ].includes(button.dataset.kindActivity)
         )
           requestAnimationFrame(() => {
@@ -947,6 +1067,11 @@
           (stretchSession.begun
             ? $("#stretch-pause")
             : $("#stretch-start")
+          ).focus();
+        else if (button.dataset.kindActivity === "body-reset")
+          (bodyResetSession.begun
+            ? $("#body-reset-pause")
+            : $("#body-reset-start")
           ).focus();
         else $(".modal-card").focus?.();
       }),
@@ -1173,6 +1298,49 @@
     });
     $("#stretch-finish").addEventListener("click", () => {
       completeFlow(activeActivity, stretchSession);
+      closeModal();
+    });
+    $("#body-reset-start").addEventListener("click", () => {
+      bodyResetSession.begun = true;
+      $("#body-reset-setup").hidden = true;
+      $("#body-reset-running").hidden = false;
+      startBodyResetTimer();
+    });
+    $("#body-reset-repeat").addEventListener("click", speakBodyReset);
+    $("#body-reset-voice-toggle").addEventListener("click", () =>
+      setVoiceEnabled(!voiceEnabled),
+    );
+    $("#body-reset-pause").addEventListener("click", () => {
+      if (bodyResetSession.running) {
+        clearBodyResetTimer();
+        bodyResetSession.running = false;
+        if ("speechSynthesis" in window) speechSynthesis.cancel();
+        renderBodyReset();
+        saveFlow(activeActivity, bodyResetSession);
+      } else startBodyResetTimer();
+    });
+    $("#body-reset-back").addEventListener("click", () => {
+      if (bodyResetSession.stepIndex > 0) {
+        bodyResetSession.stepIndex--;
+        bodyResetSession.secondsLeft = 20;
+        renderBodyReset();
+        if (bodyResetSession.running) speakBodyReset();
+        saveFlow(activeActivity, bodyResetSession);
+      }
+    });
+    $("#body-reset-next").addEventListener("click", () => {
+      if (bodyResetSession.stepIndex === bodyResetSteps.length - 1) {
+        finishBodyReset();
+        return;
+      }
+      bodyResetSession.stepIndex++;
+      bodyResetSession.secondsLeft = 20;
+      renderBodyReset();
+      if (bodyResetSession.running) speakBodyReset();
+      saveFlow(activeActivity, bodyResetSession);
+    });
+    $("#body-reset-finish").addEventListener("click", () => {
+      completeFlow(activeActivity, bodyResetSession);
       closeModal();
     });
     $(".modal-close").addEventListener("click", closeModal);

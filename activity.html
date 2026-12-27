@@ -150,6 +150,7 @@
                 <button
                   class="button button-outline activity-start"
                   data-activity="Gentle body reset"
+                  data-kind-activity="body-reset"
                   data-instruction="Drop your shoulders. Roll them slowly back three times. Reach both arms overhead, take one breath, then let them fall softly."
                 >
                   Start this practice <span>→</span>
@@ -728,6 +729,91 @@
               type="button"
               class="button button-dark guided-primary"
               id="bubble-game-finish"
+            >
+              Finish <span>✓</span>
+            </button>
+          </section>
+        </div>
+        <div class="guided-panel" id="body-reset-panel" hidden>
+          <section id="body-reset-setup">
+            <span class="section-kicker">GENTLE MOVEMENT</span>
+            <p class="guided-lede">A one-minute body reset.</p>
+            <p class="guided-note">
+              Three slow steps, with time to move and rest at your own pace.
+            </p>
+            <button
+              type="button"
+              class="button button-dark guided-primary"
+              id="body-reset-start"
+            >
+              Begin gently <span>→</span>
+            </button>
+          </section>
+          <section id="body-reset-running" hidden>
+            <div class="stretch-step-card">
+              <span class="section-kicker" id="body-reset-step-label"
+                >STEP 1 OF 3</span
+              >
+              <div class="stretch-step-mark" id="body-reset-step-mark">☼</div>
+              <h3 id="body-reset-step-title">Let your shoulders soften</h3>
+              <p
+                id="body-reset-step-cue"
+                aria-live="polite"
+                aria-atomic="true"
+              ></p>
+              <div class="stretch-timer">
+                <span class="senses-timer-ring" id="body-reset-ring"
+                  ><b id="body-reset-seconds">20</b></span
+                ><span>seconds for this step</span>
+              </div>
+            </div>
+            <div class="flow-track"><span id="body-reset-track"></span></div>
+            <div class="stretch-audio-actions">
+              <button
+                type="button"
+                class="button button-text"
+                id="body-reset-pause"
+              >
+                Pause</button
+              ><button
+                type="button"
+                class="button button-text"
+                id="body-reset-repeat"
+              >
+                ↻ Repeat cue</button
+              ><button
+                type="button"
+                class="voice-guidance-toggle"
+                id="body-reset-voice-toggle"
+                aria-pressed="true"
+              >
+                Voice guidance: on
+              </button>
+            </div>
+            <div class="guided-actions">
+              <button
+                type="button"
+                class="button button-text"
+                id="body-reset-back"
+              >
+                ← Previous</button
+              ><button
+                type="button"
+                class="button button-dark"
+                id="body-reset-next"
+              >
+                Next step <span>→</span>
+              </button>
+            </div>
+          </section>
+          <section id="body-reset-complete" class="guided-complete" hidden>
+            <div class="confirm-mark">✓</div>
+            <h3>That was a gentle minute.</h3>
+            <p>Take a comfortable breath before moving on.</p>
+            <button
+              type="button"
+              class="button button-dark guided-primary"
+              id="body-reset-finish"
             >
               Finish <span>✓</span>
             </button>

@@ -1324,7 +1324,7 @@ body.cloud-checking:after {
   background: transparent;
   border-radius: 7px;
   padding: 8px 12px;
-  color: #849087;
+  color: #59675e;
   font-size: 9px;
   cursor: pointer;
 }
@@ -1345,7 +1345,7 @@ body.cloud-checking:after {
 .account-form-heading p,
 #auth-connected > p {
   font-size: 10px;
-  color: #89948c;
+  color: #56645a;
   line-height: 1.65;
   margin: 0 0 16px;
 }
@@ -1355,7 +1355,7 @@ body.cloud-checking:after {
 }
 .account-form label {
   font-size: 9px;
-  color: #748178;
+  color: #4f5f54;
 }
 .account-form input {
   display: block;
@@ -1375,8 +1375,9 @@ body.cloud-checking:after {
 .text-action {
   border: 0;
   background: transparent;
-  color: #638167;
-  font-size: 9px;
+  color: #3f6548;
+  font-size: 12px;
+  font-weight: 700;
   cursor: pointer;
   text-align: right;
   padding: 0;
@@ -1386,18 +1387,40 @@ body.cloud-checking:after {
   width: 100%;
   margin-top: 4px;
 }
+.account-submit:disabled {
+  background: #aebbad;
+  color: #fff;
+  opacity: 1;
+}
+.account-resend {
+  justify-content: center;
+  width: 100%;
+  min-height: 38px;
+  border: 1px solid #7c9b7e;
+  background: #f3f7f1;
+  color: #365d41;
+  font-size: 12px;
+  font-weight: 700;
+}
+.account-resend:hover {
+  background: #e8f0e5;
+}
+.account-resend:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
 .auth-message {
   min-height: 14px;
-  color: #658064;
-  font-size: 9px;
+  color: #496b50;
+  font-size: 11px;
   line-height: 1.6;
   margin: 9px 0 0;
 }
 .auth-message[data-kind="error"] {
-  color: #a16e61;
+  color: #8b493e;
 }
 .auth-message a {
-  color: #63816a;
+  color: #355d3e;
   font-weight: 700;
   text-decoration: underline;
   text-underline-offset: 2px;
@@ -1406,9 +1429,9 @@ body.cloud-checking:after {
   border-top: 1px solid #edf0eb;
   margin: 14px 0 0;
   padding-top: 12px;
-  font-size: 8px;
+  font-size: 9px;
   line-height: 1.65;
-  color: #9ba59d;
+  color: #5c685f;
 }
 .account-security-mark {
   width: 41px;
@@ -1853,6 +1876,79 @@ body.cloud-checking:after {
     transform 0.15s,
     box-shadow 0.15s;
 }
+.play-bubble::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border: 2px solid rgba(255, 255, 255, 0.92);
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+}
+.play-bubble.arriving {
+  animation:
+    bubble-in 560ms cubic-bezier(0.2, 0.85, 0.25, 1.25),
+    thought-float 4s ease-in-out infinite;
+  animation-delay: 0s, var(--float-delay);
+}
+.play-bubble.popping {
+  z-index: 3;
+  animation: bubble-pop 560ms cubic-bezier(0.2, 0.75, 0.25, 1) forwards;
+}
+.play-bubble.popping::after {
+  animation: bubble-pop-ring 560ms ease-out forwards;
+}
+@keyframes bubble-in {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.12);
+  }
+  68% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.14);
+  }
+  86% {
+    transform: translate(-50%, -50%) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+@keyframes bubble-pop {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  32% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.24);
+    box-shadow: 0 0 0 7px rgba(255, 255, 255, 0.24);
+  }
+  58% {
+    opacity: 0.92;
+    transform: translate(-50%, -50%) scale(1.42);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.18);
+    box-shadow: 0 0 0 23px rgba(255, 255, 255, 0);
+  }
+}
+@keyframes bubble-pop-ring {
+  0% {
+    inset: -4px;
+    opacity: 0;
+  }
+  35% {
+    inset: -8px;
+    opacity: 0.9;
+  }
+  100% {
+    inset: -22px;
+    opacity: 0;
+  }
+}
 .play-bubble:hover {
   transform: translate(-50%, -50%) scale(1.12);
   box-shadow: 0 9px 20px rgba(94, 130, 106, 0.18);
@@ -1867,6 +1963,15 @@ body.cloud-checking:after {
   }
   50% {
     margin-top: -7px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .play-bubble,
+  .play-bubble.arriving,
+  .play-bubble.popping,
+  .play-bubble.popping::after {
+    animation-duration: 0.01ms;
+    animation-iteration-count: 1;
   }
 }
 .bubble-game-foot .guided-note {
@@ -2228,6 +2333,75 @@ body.cloud-checking:after {
 .guided-panel #senses-voice-toggle,
 .guided-panel #stretch-voice-toggle {
   margin-right: 5px;
+}
+
+/* Activity controls use a soft sage fill so they read clearly against the
+   white cards and pale guided-practice panels. */
+body[data-page="activity"] .filter-chip {
+  background: #edf2eb;
+  border-color: #cbd8c8;
+  color: #425b48;
+}
+body[data-page="activity"] .filter-chip:hover {
+  background: #e2ebdf;
+  border-color: #a9bea7;
+}
+body[data-page="activity"] .filter-chip.active {
+  background: #355b4b;
+  border-color: #355b4b;
+  color: #fff;
+}
+body[data-page="activity"] .button-outline.activity-start,
+body[data-page="activity"] .button-outline.voice-cue {
+  background: #e8f0e6;
+  border-color: #b9cbb7;
+  color: #31583d;
+}
+body[data-page="activity"] .button-outline.activity-start:hover,
+body[data-page="activity"] .button-outline.voice-cue:hover {
+  background: #dce9d9;
+  border-color: #96b094;
+}
+body[data-page="activity"] .duration-choice,
+body[data-page="activity"] .mindful-choice,
+body[data-page="activity"] .reflection-choice,
+body[data-page="activity"] .note-prompt-chip {
+  background: #edf3eb;
+  border-color: #cbd9c8;
+  color: #405c46;
+}
+body[data-page="activity"] .duration-choice.selected,
+body[data-page="activity"] .duration-choice:hover,
+body[data-page="activity"] .mindful-choice:hover,
+body[data-page="activity"] .mindful-choice:focus-visible,
+body[data-page="activity"] .reflection-choice.selected,
+body[data-page="activity"] .note-prompt-chip:hover {
+  background: #dce9d9;
+  border-color: #91ad8d;
+  color: #31583d;
+}
+body[data-page="activity"] .voice-guidance-toggle,
+body[data-page="activity"] .voice-repeat,
+body[data-page="activity"] .guided-actions .button-text {
+  background: #e9f0e7;
+  border: 1px solid #c2d1bf;
+  color: #405d46;
+}
+body[data-page="activity"] .voice-guidance-toggle[aria-pressed="true"] {
+  background: #dce9d9;
+  border-color: #91ad8d;
+  color: #31583d;
+}
+body[data-page="activity"] .voice-repeat:hover,
+body[data-page="activity"] .voice-guidance-toggle:hover,
+body[data-page="activity"] .guided-actions .button-text:hover {
+  background: #dce9d9;
+  border-color: #91ad8d;
+  color: #31583d;
+}
+body[data-page="activity"] button:focus-visible {
+  outline: 3px solid #8eae89;
+  outline-offset: 2px;
 }
 .voice-actions {
   display: flex;

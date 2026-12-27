@@ -561,6 +561,8 @@
           if (resendButton && !data.user?.email_confirmed_at) {
             resendButton.hidden = false;
             resendButton.dataset.email = String(form.get("email") || "");
+            button.disabled = true;
+            button.textContent = "Waiting for email confirmation";
           }
           syncStatus(
             "Check your inbox and spam folder for the confirmation link. The link returns to this local site, so keep the local server running while you confirm.",
